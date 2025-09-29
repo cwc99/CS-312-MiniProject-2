@@ -1,0 +1,47 @@
+<%- include("partials/head") %>
+<%- include("partials/nav") %>
+
+<main class="container">
+  <h1><%= title %></h1>
+
+  <% if (!drinks || drinks.length === 0) { %>
+    <p>No cocktails to show. Try another search.</p>
+  <% } %>
+
+  <div class="cards">
+    <% (drinks || []).forEach(d => { %>
+      <article class="card drink">
+        <div class="thumb">
+          <img src="<%= d.strDrinkThumb %>" alt="<%= d.strDrink %>" loading="lazy">
+        </div>
+        <div class="content">
+          <h2><%= d.strDrink %></h2>
+          <p class="meta">
+            <span><%= d.strAlcoholic %></span> •
+            <span><%= d.strCategory %></span> •
+            <span><%= d.strGlass %></span>
+          </p>
+
+          <h3>Ingredients</h3>
+          <ul class="ingredients">
+            <% for (let i = 1; i <= 15; i++) { 
+                 const ing = d["strIngredient" + i];
+                 const meas = d["strMeasure" + i];
+                 if (ing && ing.trim().length) { %>
+                   <li><%= meas ? (meas + " ") : "" %><%= ing %></li>
+            <%   } } %>
+          </ul>
+
+          <% if (d.strInstructions) { %>
+            <h3>Instructions</h3>
+            <p><%= d.strInstructions %></p>
+          <% } %>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+
+  <p><a class="button" href="/">◀ Back</a></p>
+</main>
+
+</body></html>

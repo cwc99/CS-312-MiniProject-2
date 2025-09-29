@@ -1,0 +1,32 @@
+<%- include("partials/head") %>
+<%- include("partials/nav") %>
+
+<main class="container">
+  <h1>Find your next cocktail</h1>
+  <% if (flash) { %>
+    <div class="alert"><%= flash %></div>
+  <% } %>
+
+  <section class="card">
+    <h2>Search by name</h2>
+    <form action="/search" method="POST" class="grid">
+      <input name="query" placeholder="e.g. margarita, negroni, daiquiri" />
+      <button type="submit">Search</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Filter by ingredient</h2>
+    <form action="/by-ingredient" method="POST" class="grid">
+      <input name="ingredient" placeholder="e.g. gin, rum, tequila" />
+      <button type="submit">Filter</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Feeling lucky?</h2>
+    <a class="button" href="/random">🎲 Get a random cocktail</a>
+  </section>
+</main>
+
+</body></html>
